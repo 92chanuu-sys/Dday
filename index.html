@@ -121,6 +121,53 @@
       animation: highlightPulse 1.4s ease;
     }
 
+    .swipe-item-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      user-select: none;
+    }
+
+    .swipe-delete-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+      background: #fb7185;
+      border-radius: 1rem;
+    }
+
+    .swipe-delete-btn {
+      width: 76px;
+      background: #f43f5e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .swipe-delete-btn:hover {
+      background: #e11d48;
+    }
+
+    .swipe-front-card {
+      position: relative;
+      z-index: 2;
+      touch-action: pan-y;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: grab;
+    }
+
+    .swipe-front-card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
     @keyframes highlightPulse {
       0% { box-shadow: 0 0 0 0 rgba(255, 133, 173, 0.65); }
       50% { box-shadow: 0 0 0 8px rgba(255, 133, 173, 0.25); }
@@ -154,7 +201,7 @@
         </button>
       </form>
       <div class="pt-2 border-t border-pink-100 flex items-center justify-between text-[11px] text-[#9a7d8a]">
-        <span id="authVersionLabel">v1.2.1</span>
+        <span id="authVersionLabel">v1.2.3</span>
         <button id="btnUseLocalInstead" type="button" class="text-[#d8477a] font-semibold hover:underline">로컬 모드로 먼저 보기</button>
       </div>
     </div>
@@ -170,7 +217,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="headerDdayPill" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#e04f82] text-xs font-extrabold shrink-0">D+1</span>
-            <span id="headerVersionPill" class="px-2 py-0.5 rounded-full bg-white border border-pink-200 text-[#9a7d8a] text-[10px] font-bold shrink-0">v1.2.1</span>
+            <span id="headerVersionPill" class="px-2 py-0.5 rounded-full bg-white border border-pink-200 text-[#9a7d8a] text-[10px] font-bold shrink-0">v1.2.3</span>
           </div>
           <p id="headerCoupleSubtitle" class="text-xs font-bold text-[#6e5360] truncate mt-0.5">나 💗 자기</p>
         </div>
@@ -300,7 +347,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Upcoming Anniversaries -->
         <div class="lg:col-span-5 soft-card rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3.5">
+          <div class="flex items-center justify-between mb-2">
             <h2 class="font-bold text-sm sm:text-base flex items-center gap-1.5">
               <span>🎂</span>
               <span>다가오는 기념일</span>
@@ -308,6 +355,10 @@
             <button id="btnToggleAnnivForm" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#d8477a] transition">
               + 기념일 추가
             </button>
+          </div>
+          <div class="flex items-center justify-between mb-3 px-0.5">
+            <span class="text-[11px] text-[#a68c98]">← 왼쪽으로 밀어서 삭제할 수 있어요</span>
+            <button id="btnRestoreAutoAnniv" type="button" class="hidden text-[11px] font-bold text-[#e04f82] hover:underline">숨긴 기념일 복원</button>
           </div>
 
           <div id="annivFormBox" class="hidden mb-3.5 p-3.5 rounded-2xl bg-[#fff7fa] border border-pink-200 space-y-2.5">
@@ -455,7 +506,7 @@
     <footer class="mt-8 text-center text-[11px] text-[#a68c98] flex items-center justify-center gap-2">
       <span>삼삼Dday💗</span>
       <span>·</span>
-      <span id="footerVersionText" class="font-bold text-[#d8477a]">v1.2.1</span>
+      <span id="footerVersionText" class="font-bold text-[#d8477a]">v1.2.3</span>
       <span>·</span>
       <span id="footerSyncInfo">로컬 저장 모드</span>
     </footer>
@@ -469,7 +520,7 @@
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <h2 class="font-bold text-base flex items-center gap-1.5"><span>🎀</span><span>설정 · 실시간 동기화</span></h2>
-          <span id="settingsVersionBadge" class="px-2 py-0.5 rounded-full bg-pink-50 text-[#d8477a] text-[10px] font-bold">v1.2.1</span>
+          <span id="settingsVersionBadge" class="px-2 py-0.5 rounded-full bg-pink-50 text-[#d8477a] text-[10px] font-bold">v1.2.3</span>
         </div>
         <button data-close-modal="modalSettings" type="button" class="w-8 h-8 rounded-full hover:bg-pink-50 flex items-center justify-center text-[#8c6f7c]">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -690,6 +741,28 @@
     </div>
   </div>
 
+  <!-- 4-2. Polaroid Album Caption Edit Modal -->
+  <div id="modalEditAlbumCaption" class="hidden fixed inset-0 z-[1050] bg-black/35 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border-2 border-pink-100 shadow-2xl">
+      <h2 class="font-bold text-sm text-[#4a353f] mb-1.5">✏️ 폴라로이드 글씨 수정</h2>
+      <p class="text-[11px] text-[#8c6f7c] mb-3">사진 아래에 보여질 문구를 자유롭게 적어보세요.</p>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label for="albumCaptionInput" class="block font-bold text-[#5f4753] mb-1">문구</label>
+          <input id="albumCaptionInput" type="text" maxlength="30" placeholder="예: 성수동 카페 데이트 💗" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+        <div>
+          <label for="albumDateInput" class="block font-bold text-[#5f4753] mb-1">날짜</label>
+          <input id="albumDateInput" type="date" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button data-close-modal="modalEditAlbumCaption" type="button" class="px-3.5 py-2 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">취소</button>
+        <button id="btnConfirmAlbumCaption" type="button" class="px-4 py-2 rounded-xl bg-[#ff85ad] text-white text-xs font-bold hover:bg-[#f25c8f]">저장</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 5. Photo Lightbox Modal -->
   <div id="modalLightbox" class="hidden fixed inset-0 z-[1200] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="relative max-w-2xl w-full flex flex-col items-center">
@@ -708,7 +781,7 @@
     // =========================================================================
     // [버전 표시] GitHub Pages 업데이트 시 여기 버전 번호만 올려주세요!
     // =========================================================================
-    const APP_VERSION = 'v1.2.1';
+    const APP_VERSION = 'v1.2.3';
 
     // =========================================================================
     // [Firebase 실시간 동기화 설정]
@@ -744,6 +817,7 @@
         customAnniversaries: [
           { id: 'anniv-1', title: '크리스마스 데이트 🎄', date: '2026-12-25' }
         ],
+        hiddenAutoAnniversaries: [],
         album: [
           { id: 'alb-1', photoId: '', caption: '우리의 봄날 산책 🌸', date: '2026-07-15' }
         ],
@@ -832,6 +906,7 @@
     let editingDiaryId = null;
     let editingPlaceId = null;
     let renamingPlaceId = null;
+    let editingAlbumId = null;
     let draftDiaryTodos = [];
     let draftDiaryPhotoIds = [];
     let draftDiaryPlaceIds = [];
@@ -1012,6 +1087,7 @@
             state = {
               profile: data.profile,
               customAnniversaries: data.customAnniversaries || [],
+              hiddenAutoAnniversaries: data.hiddenAutoAnniversaries || [],
               album: data.album || [],
               places: data.places || [],
               diaries: data.diaries || []
@@ -1279,17 +1355,22 @@
       const start = parseDateLocal(state.profile.startDate);
       const today = getTodayMidnight();
       const offset = state.profile.countFromOne ? -1 : 0;
+      const hiddenSet = new Set(state.hiddenAutoAnniversaries || []);
       const items = [];
 
       for (let d = 100; d <= 2000; d += 100) {
+        const id = `auto-${d}`;
+        if (hiddenSet.has(id)) continue;
         const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d + offset);
         const remain = diffDays(today, dt);
-        if (remain >= 0) items.push({ id: `auto-${d}`, title: `${d}일 기념일 🎉`, date: formatDateStr(dt), remain, isCustom: false });
+        if (remain >= 0) items.push({ id, title: `${d}일 기념일 🎉`, date: formatDateStr(dt), remain, isCustom: false });
       }
       for (let y = 1; y <= 10; y++) {
+        const id = `auto-y-${y}`;
+        if (hiddenSet.has(id)) continue;
         const dt = new Date(start.getFullYear() + y, start.getMonth(), start.getDate());
         const remain = diffDays(today, dt);
-        if (remain >= 0) items.push({ id: `auto-y-${y}`, title: `${y}주년 💍`, date: formatDateStr(dt), remain, isCustom: false });
+        if (remain >= 0) items.push({ id, title: `${y}주년 💍`, date: formatDateStr(dt), remain, isCustom: false });
       }
       (state.customAnniversaries || []).forEach(c => {
         const dt = parseDateLocal(c.date);
@@ -1336,31 +1417,133 @@
         ? (upcoming[0].remain === 0 ? 'D-DAY!' : `D-${upcoming[0].remain}`)
         : '-';
 
-      const annivEl = document.getElementById('anniversaryList');
-      annivEl.innerHTML = upcoming.map((item, idx) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${idx === 0 ? 'bg-[#fff2f7] border-pink-300' : 'bg-white border-pink-100'}">
-          <div class="min-w-0">
-            <div class="font-bold text-xs text-[#4a353f] truncate">${escapeHtml(item.title)}</div>
-            <div class="text-[11px] text-[#9a7d8a]">${item.date.replace(/-/g, '.')}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${item.remain === 0 ? 'bg-[#ff6b9d] text-white' : 'bg-pink-100 text-[#d8477a]'}">
-              ${item.remain === 0 ? 'D-DAY' : `D-${item.remain}`}
-            </span>
-            ${item.isCustom ? `<button type="button" data-del-anniv="${item.id}" class="text-[#b59aa6] hover:text-pink-600 text-xs">✕</button>` : ''}
-          </div>
-        </div>
-      `).join('');
+      const restoreBtn = document.getElementById('btnRestoreAutoAnniv');
+      if (restoreBtn) {
+        if ((state.hiddenAutoAnniversaries || []).length > 0) restoreBtn.classList.remove('hidden');
+        else restoreBtn.classList.add('hidden');
+      }
 
-      annivEl.querySelectorAll('[data-del-anniv]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-del-anniv');
-          state.customAnniversaries = state.customAnniversaries.filter(a => a.id !== id);
-          saveState();
-          renderDdayTab();
-          showToast('기념일이 삭제되었어요.');
+      const annivEl = document.getElementById('anniversaryList');
+      if (upcoming.length === 0) {
+        annivEl.innerHTML = `<div class="py-8 text-center text-xs text-[#9a7d8a]">표시할 기념일이 없어요.</div>`;
+      } else {
+        annivEl.innerHTML = upcoming.map((item, idx) => `
+          <div class="swipe-item-wrap">
+            <div class="swipe-delete-bg">
+              <button type="button" class="swipe-delete-btn" data-del-anniv="${item.id}" data-is-custom="${item.isCustom ? '1' : '0'}">삭제</button>
+            </div>
+            <div class="swipe-front-card flex items-center justify-between gap-2 p-3 rounded-2xl border ${idx === 0 ? 'bg-[#fff2f7] border-pink-300' : 'bg-white border-pink-100'}">
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-[#4a353f] truncate">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-[#9a7d8a]">${item.date.replace(/-/g, '.')}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${item.remain === 0 ? 'bg-[#ff6b9d] text-white' : 'bg-pink-100 text-[#d8477a]'}">
+                  ${item.remain === 0 ? 'D-DAY' : `D-${item.remain}`}
+                </span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Attach swipe-left gestures (touch + mouse pointer)
+        const cards = Array.from(annivEl.querySelectorAll('.swipe-front-card'));
+        const closeOtherCards = (except) => {
+          cards.forEach(c => {
+            if (c !== except) {
+              c.dataset.open = '0';
+              c.style.transform = 'translateX(0px)';
+            }
+          });
+        };
+
+        cards.forEach(card => {
+          let startX = 0;
+          let startY = 0;
+          let baseOffset = 0;
+          let currentX = 0;
+          let isDragging = false;
+          let lockedAxis = null;
+          const MAX_SWIPE = 76;
+
+          const onStart = (x, y) => {
+            startX = x;
+            startY = y;
+            baseOffset = card.dataset.open === '1' ? -MAX_SWIPE : 0;
+            currentX = baseOffset;
+            isDragging = true;
+            lockedAxis = null;
+            card.classList.add('dragging');
+          };
+
+          const onMove = (x, y) => {
+            if (!isDragging) return;
+            const dx = x - startX;
+            const dy = y - startY;
+            if (!lockedAxis) {
+              if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+              lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+            }
+            if (lockedAxis !== 'x') return;
+            const next = Math.max(-MAX_SWIPE, Math.min(0, baseOffset + dx));
+            currentX = next;
+            card.style.transform = `translateX(${next}px)`;
+          };
+
+          const onEnd = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            card.classList.remove('dragging');
+            if (currentX <= -MAX_SWIPE * 0.45) {
+              closeOtherCards(card);
+              card.dataset.open = '1';
+              card.style.transform = `translateX(-${MAX_SWIPE}px)`;
+            } else {
+              card.dataset.open = '0';
+              card.style.transform = 'translateX(0px)';
+            }
+          };
+
+          card.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            onStart(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          card.addEventListener('touchmove', (e) => {
+            if (e.touches.length !== 1) return;
+            onMove(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          card.addEventListener('touchend', onEnd);
+          card.addEventListener('touchcancel', onEnd);
+
+          card.addEventListener('mousedown', (e) => {
+            onStart(e.clientX, e.clientY);
+            const handleMouseMove = (me) => onMove(me.clientX, me.clientY);
+            const handleMouseUp = () => {
+              onEnd();
+              window.removeEventListener('mousemove', handleMouseMove);
+              window.removeEventListener('mouseup', handleMouseUp);
+            };
+            window.addEventListener('mousemove', handleMouseMove);
+            window.addEventListener('mouseup', handleMouseUp);
+          });
         });
-      });
+
+        annivEl.querySelectorAll('[data-del-anniv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-anniv');
+            const isCustom = btn.getAttribute('data-is-custom') === '1';
+            if (isCustom) {
+              state.customAnniversaries = (state.customAnniversaries || []).filter(a => a.id !== id);
+            } else {
+              if (!Array.isArray(state.hiddenAutoAnniversaries)) state.hiddenAutoAnniversaries = [];
+              if (!state.hiddenAutoAnniversaries.includes(id)) state.hiddenAutoAnniversaries.push(id);
+            }
+            saveState();
+            renderDdayTab();
+            showToast('기념일이 삭제되었어요.');
+          });
+        });
+      }
 
       const albumEl = document.getElementById('albumGrid');
       if (!state.album || state.album.length === 0) {
@@ -1374,8 +1557,11 @@
                 <img src="${src}" alt="${escapeHtml(photo.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               </div>
               <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
-                <span class="text-[11px] font-semibold text-[#5f4753] truncate">${escapeHtml(photo.caption || photo.date)}</span>
-                <button type="button" data-album-del="${photo.id}" class="text-[11px] text-[#c2a5b2] hover:text-pink-600 shrink-0" title="삭제">✕</button>
+                <button type="button" data-album-edit="${photo.id}" class="flex-1 min-w-0 text-left flex items-center gap-1 group/cap" title="글씨 수정">
+                  <span class="text-[11px] font-semibold text-[#5f4753] group-hover/cap:text-[#e04f82] truncate transition">${escapeHtml(photo.caption || photo.date)}</span>
+                  <span class="text-[10px] opacity-60 group-hover/cap:opacity-100 shrink-0">✏️</span>
+                </button>
+                <button type="button" data-album-del="${photo.id}" class="text-[11px] text-[#c2a5b2] hover:text-pink-600 shrink-0 pl-1" title="삭제">✕</button>
               </div>
             </div>
           `;
@@ -1385,6 +1571,12 @@
           el.addEventListener('click', () => {
             const pItem = state.album.find(a => a.id === el.getAttribute('data-album-view'));
             if (pItem) openLightbox(resolvePhoto(pItem.photoId, DEFAULT_HERO), `${pItem.caption} (${pItem.date})`);
+          });
+        });
+
+        albumEl.querySelectorAll('[data-album-edit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openAlbumCaptionModal(btn.getAttribute('data-album-edit'));
           });
         });
 
@@ -1913,6 +2105,16 @@
       setTimeout(() => document.getElementById('renameLinkInput').focus(), 40);
     }
 
+    function openAlbumCaptionModal(albumId) {
+      editingAlbumId = albumId;
+      const item = (state.album || []).find(a => a.id === albumId);
+      if (!item) return;
+      document.getElementById('albumCaptionInput').value = item.caption || '';
+      document.getElementById('albumDateInput').value = item.date || formatDateStr(getTodayMidnight());
+      openModal('modalEditAlbumCaption');
+      setTimeout(() => document.getElementById('albumCaptionInput').focus(), 40);
+    }
+
     function openSettingsModal() {
       const p = state.profile;
       document.getElementById('setMeName').value = p.meName;
@@ -1954,7 +2156,7 @@
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
       });
-      ['modalSettings', 'modalDiary', 'modalPlace', 'modalRenameLink', 'modalLightbox'].forEach(mid => {
+      ['modalSettings', 'modalDiary', 'modalPlace', 'modalRenameLink', 'modalEditAlbumCaption', 'modalLightbox'].forEach(mid => {
         document.getElementById(mid).addEventListener('click', (e) => {
           if (e.target.id === mid) closeModal(mid);
         });
@@ -2106,11 +2308,12 @@
         for (const f of files) {
           const dataUrl = await compressImageFile(f, 800, 0.78);
           const photoId = await savePhotoAsset(dataUrl);
+          const todayStr = formatDateStr(getTodayMidnight());
           state.album.unshift({
             id: `alb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             photoId,
-            caption: f.name.replace(/\.[^/.]+$/, '').slice(0, 18) || '우리의 추억 💗',
-            date: formatDateStr(getTodayMidnight())
+            caption: `${todayStr.replace(/-/g, '.')} 💗`,
+            date: todayStr
           });
         }
         e.target.value = '';
@@ -2119,9 +2322,16 @@
         showToast(`${files.length}장의 사진이 앨범에 추가되었어요!`);
       });
 
-      // Custom Anniversary Add
+      // Custom Anniversary Add & Restore Hidden Auto Anniversaries
       document.getElementById('btnToggleAnnivForm').addEventListener('click', () => {
         document.getElementById('annivFormBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnRestoreAutoAnniv').addEventListener('click', () => {
+        state.hiddenAutoAnniversaries = [];
+        saveState();
+        renderDdayTab();
+        showToast('숨긴 100일·주년 기념일을 모두 복원했어요 🎂');
       });
 
       document.getElementById('btnAddAnniv').addEventListener('click', () => {
@@ -2288,6 +2498,23 @@
         closeModal('modalDiary');
         renderAll();
         showToast('다이어리가 저장되었어요 📖');
+      });
+
+      // Polaroid Album Caption Edit Modal
+      document.getElementById('albumCaptionInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btnConfirmAlbumCaption').click(); }
+      });
+      document.getElementById('btnConfirmAlbumCaption').addEventListener('click', () => {
+        const item = (state.album || []).find(a => a.id === editingAlbumId);
+        if (!item) return;
+        const nextCaption = document.getElementById('albumCaptionInput').value.trim();
+        const nextDate = document.getElementById('albumDateInput').value;
+        item.caption = nextCaption || '우리의 추억 💗';
+        if (nextDate) item.date = nextDate;
+        saveState();
+        renderDdayTab();
+        closeModal('modalEditAlbumCaption');
+        showToast('폴라로이드 글씨가 수정되었어요 💗');
       });
 
       // Rename Custom Link Modal
