@@ -84,13 +84,27 @@
       position: fixed;
       pointer-events: none;
       z-index: 1600;
-      font-size: 20px;
-      animation: floatUp 1.1s ease-out forwards;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(242, 92, 143, 0.35));
+      animation: heartBurst var(--dur, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
-      100% { opacity: 0; transform: translate(-50%, -85px) scale(1.35); }
+    @keyframes heartBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.35), calc(-50% + var(--dy, 80px) * 0.25)) scale(1.25) rotate(var(--rot, 12deg));
+      }
+      75% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 180px))) scale(1.45) rotate(calc(var(--rot, 12deg) * 1.8));
+      }
     }
 
     .cal-day {
@@ -155,14 +169,10 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="font-extrabold text-sm sm:text-base text-[#4a353f] truncate">우리의 연분홍 디데이</h1>
-            <span id="headerDdayPill" class="px-2 py-0.5 rounded-full bg-pink-100 text-[#e04f82] text-[11px] font-bold shrink-0">D+1</span>
-            <span id="headerVersionPill" class="px-2 py-0.5 rounded-full bg-white border border-pink-200 text-[#9a7d8a] text-[10px] font-bold shrink-0">v1.1.0</span>
+            <span id="headerDdayPill" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#e04f82] text-xs font-extrabold shrink-0">D+1</span>
+            <span id="headerVersionPill" class="px-2 py-0.5 rounded-full bg-white border border-pink-200 text-[#9a7d8a] text-[10px] font-bold shrink-0">v1.2.0</span>
           </div>
-          <div class="flex items-center gap-2">
-            <p id="headerCoupleSubtitle" class="text-[11px] text-[#8c6f7c] truncate">나 💗 자기</p>
-            <span id="syncStatusPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#9a7d8a] shrink-0">☁️ 로컬 모드</span>
-          </div>
+          <p id="headerCoupleSubtitle" class="text-xs font-bold text-[#6e5360] truncate mt-0.5">나 💗 자기</p>
         </div>
       </div>
 
@@ -228,27 +238,27 @@
             </div>
 
             <!-- Avatars + Names -->
-            <div class="flex items-center gap-4 mb-4">
-              <label for="inputMeAvatar" class="cursor-pointer group flex flex-col items-center gap-1" title="내 프로필 사진 변경">
-                <div class="w-14 h-14 rounded-full border-2 border-pink-300 bg-pink-50 overflow-hidden flex items-center justify-center shadow-xs group-hover:scale-105 transition relative">
+            <div class="flex items-center gap-5 sm:gap-6 mb-4">
+              <label for="inputMeAvatar" class="cursor-pointer group flex flex-col items-center gap-1.5" title="내 프로필 사진 변경">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-[3px] border-pink-300 bg-pink-50 overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-105 transition relative">
                   <img id="meAvatarImg" src="" alt="내 프로필" class="hidden w-full h-full object-cover" />
-                  <span id="meAvatarFallback" class="text-xl">🐰</span>
+                  <span id="meAvatarFallback" class="text-3xl sm:text-4xl">🐰</span>
                 </div>
-                <span id="meNameDisplay" class="text-xs font-bold text-[#4a353f]">나</span>
+                <span id="meNameDisplay" class="text-xs sm:text-sm font-bold text-[#4a353f]">나</span>
                 <input id="inputMeAvatar" type="file" accept="image/*" class="hidden" />
               </label>
 
               <div class="flex flex-col items-center">
-                <span class="text-2xl heart-beat">💗</span>
-                <span class="text-[10px] text-pink-400 font-semibold mt-0.5">LOVE</span>
+                <span class="text-3xl heart-beat">💗</span>
+                <span class="text-[11px] text-pink-400 font-bold mt-0.5">LOVE</span>
               </div>
 
-              <label for="inputPartnerAvatar" class="cursor-pointer group flex flex-col items-center gap-1" title="여자친구 프로필 사진 변경">
-                <div class="w-14 h-14 rounded-full border-2 border-pink-300 bg-pink-50 overflow-hidden flex items-center justify-center shadow-xs group-hover:scale-105 transition relative">
+              <label for="inputPartnerAvatar" class="cursor-pointer group flex flex-col items-center gap-1.5" title="여자친구 프로필 사진 변경">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-[3px] border-pink-300 bg-pink-50 overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-105 transition relative">
                   <img id="partnerAvatarImg" src="" alt="여자친구 프로필" class="hidden w-full h-full object-cover" />
-                  <span id="partnerAvatarFallback" class="text-xl">🐱</span>
+                  <span id="partnerAvatarFallback" class="text-3xl sm:text-4xl">🐱</span>
                 </div>
-                <span id="partnerNameDisplay" class="text-xs font-bold text-[#4a353f]">자기</span>
+                <span id="partnerNameDisplay" class="text-xs sm:text-sm font-bold text-[#4a353f]">자기</span>
                 <input id="inputPartnerAvatar" type="file" accept="image/*" class="hidden" />
               </label>
             </div>
@@ -698,7 +708,7 @@
     // =========================================================================
     // [버전 표시] GitHub Pages 업데이트 시 여기 버전 번호만 올려주세요!
     // =========================================================================
-    const APP_VERSION = 'v1.1.0';
+    const APP_VERSION = 'v1.2.0';
 
     // =========================================================================
     // [Firebase 실시간 동기화 설정]
@@ -835,7 +845,13 @@
     let fbUser = null;
     let unsubMainDoc = null;
     let unsubPhotosCol = null;
+    let unsubHeartPing = null;
     let isCloudConnected = false;
+    const CLIENT_ID = `cli_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    let lastPlayedHeartId = null;
+    const HEART_WINDOW_MS = 60 * 1000;   // 1분 기준
+    const HEART_MAX_PER_WINDOW = 5;       // 1분당 최대 5회
+    const HEART_COOLDOWN_MS = 3 * 1000;   // 연속 클릭 3초 쿨다운
 
     function resolvePhoto(photoId, fallback = DEFAULT_HERO) {
       if (!photoId) return fallback;
@@ -923,30 +939,23 @@
     }
 
     function updateSyncUI() {
-      const pill = document.getElementById('syncStatusPill');
       const footerInfo = document.getElementById('footerSyncInfo');
       const setStatus = document.getElementById('settingsSyncStatus');
       const loggedBox = document.getElementById('firebaseLoggedInBox');
       const emailText = document.getElementById('loggedInEmailText');
 
       if (isCloudConnected && fbUser) {
-        pill.textContent = '🟢 실시간 동기화 중';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 shrink-0';
         footerInfo.textContent = 'Firebase 실시간 동기화 중';
         setStatus.textContent = '🟢 연결됨';
         setStatus.className = 'text-[11px] font-bold text-emerald-600';
         loggedBox.classList.remove('hidden');
         emailText.textContent = fbUser.email || '';
       } else if (getActiveFirebaseConfig()) {
-        pill.textContent = '🔒 로그인 필요';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 shrink-0';
         footerInfo.textContent = 'Firebase 로그인 대기';
         setStatus.textContent = '로그인 대기';
         setStatus.className = 'text-[11px] font-bold text-amber-600';
         loggedBox.classList.add('hidden');
       } else {
-        pill.textContent = '☁️ 로컬 모드';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#9a7d8a] shrink-0';
         footerInfo.textContent = '로컬 저장 모드';
         setStatus.textContent = '미연결 (로컬)';
         setStatus.className = 'text-[11px] font-bold text-[#9a7d8a]';
@@ -988,6 +997,7 @@
     function stopFirestoreListeners() {
       if (unsubMainDoc) { unsubMainDoc(); unsubMainDoc = null; }
       if (unsubPhotosCol) { unsubPhotosCol(); unsubPhotosCol = null; }
+      if (unsubHeartPing) { unsubHeartPing(); unsubHeartPing = null; }
     }
 
     function startFirestoreListeners() {
@@ -1026,10 +1036,24 @@
         saveLocalCache();
         renderAll();
       });
+
+      // 3. 실시간 하트 뿅 이벤트 구독 (/couple_app/heart_ping)
+      unsubHeartPing = fbDb.collection('couple_app').doc('heart_ping').onSnapshot((snap) => {
+        if (!snap.exists) return;
+        const d = snap.data();
+        if (!d || !d.id || d.id === lastPlayedHeartId) return;
+        if (d.senderClientId === CLIENT_ID) return;
+        // 최근 15초 이내에 상대방이 보낸 하트만 실시간 재생
+        if (Date.now() - (d.sentAt || 0) <= 15000) {
+          lastPlayedHeartId = d.id;
+          spawnBigHearts(true);
+          showToast(`💗 ${d.senderName || '상대방'}이(가) 하트 뿅을 보냈어요!`);
+        }
+      });
     }
 
-    async function savePhotoAsset(dataUrl) {
-      const photoId = `ph_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    async function savePhotoAsset(dataUrl, existingId = null) {
+      const photoId = existingId || `ph_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       photoMap[photoId] = dataUrl;
       await saveLocalCache();
       if (isCloudConnected && fbDb && fbUser) {
@@ -1043,6 +1067,28 @@
         }
       }
       return photoId;
+    }
+
+    function isPhotoReferenced(photoId) {
+      if (!photoId || photoId === 'default-hero') return true;
+      const p = state.profile || {};
+      if (p.heroPhotoId === photoId || p.meAvatarId === photoId || p.partnerAvatarId === photoId) return true;
+      if ((state.album || []).some(a => a.photoId === photoId)) return true;
+      if ((state.diaries || []).some(d => (d.photoIds || []).includes(photoId))) return true;
+      return false;
+    }
+
+    async function deletePhotoAssetIfUnused(photoId) {
+      if (!photoId || photoId === 'default-hero' || isPhotoReferenced(photoId)) return;
+      delete photoMap[photoId];
+      await saveLocalCache();
+      if (isCloudConnected && fbDb && fbUser) {
+        try {
+          await fbDb.collection('couple_app').doc('photos').collection('items').doc(photoId).delete();
+        } catch (err) {
+          // ignore cleanup failure
+        }
+      }
     }
 
     async function saveState() {
@@ -1113,16 +1159,76 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
     }
 
-    function spawnHearts(x, y) {
-      const emojis = ['💗', '💖', '🌸', '✨', '💕'];
-      for (let i = 0; i < 6; i++) {
+    function getHeartTimestamps() {
+      try {
+        const raw = localStorage.getItem('couple_pink_heart_ts');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHeartTimestamps(arr) {
+      try {
+        localStorage.setItem('couple_pink_heart_ts', JSON.stringify(arr));
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function checkHeartRateLimit() {
+      const now = Date.now();
+      const recent = getHeartTimestamps().filter(ts => now - ts < HEART_WINDOW_MS);
+      if (recent.length > 0) {
+        const sinceLast = now - recent[recent.length - 1];
+        if (sinceLast < HEART_COOLDOWN_MS) {
+          const waitSec = Math.ceil((HEART_COOLDOWN_MS - sinceLast) / 1000);
+          return { allowed: false, message: `${waitSec}초 뒤에 다시 하트를 보낼 수 있어요 💗` };
+        }
+      }
+      if (recent.length >= HEART_MAX_PER_WINDOW) {
+        const oldest = recent[0];
+        const waitSec = Math.ceil((HEART_WINDOW_MS - (now - oldest)) / 1000);
+        return { allowed: false, message: `하트 뿅은 1분에 ${HEART_MAX_PER_WINDOW}번까지 보낼 수 있어요 (${waitSec}초 후 가능)` };
+      }
+      recent.push(now);
+      saveHeartTimestamps(recent);
+      return { allowed: true, remaining: HEART_MAX_PER_WINDOW - recent.length };
+    }
+
+    function spawnBigHearts(fromPartner = false) {
+      const emojis = fromPartner
+        ? ['💖', '💗', '💘', '💝', '🌸', '✨', '💕']
+        : ['💗', '💖', '💕', '💞', '🌸', '✨'];
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const count = fromPartner ? 18 : 14;
+
+      for (let i = 0; i < count; i++) {
         const span = document.createElement('span');
         span.className = 'floating-heart';
         span.textContent = emojis[i % emojis.length];
-        span.style.left = `${x + (Math.random() * 60 - 30)}px`;
-        span.style.top = `${y + (Math.random() * 20 - 10)}px`;
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 1150);
+        const size = 28 + Math.round(Math.random() * 24); // 28px ~ 52px 크게!
+        const startX = vw * (0.15 + Math.random() * 0.7);
+        const startY = fromPartner ? vh * (0.2 + Math.random() * 0.35) : vh * (0.14 + Math.random() * 0.12);
+        const dx = (Math.random() - 0.5) * 220;
+        const dy = 140 + Math.random() * 220;
+        const rot = (Math.random() - 0.5) * 45;
+        const dur = (1.35 + Math.random() * 0.75).toFixed(2) + 's';
+
+        span.style.fontSize = `${size}px`;
+        span.style.left = `${startX}px`;
+        span.style.top = `${startY}px`;
+        span.style.setProperty('--dx', `${dx.toFixed(0)}px`);
+        span.style.setProperty('--dy', `${dy.toFixed(0)}px`);
+        span.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        span.style.setProperty('--dur', dur);
+
+        setTimeout(() => {
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 2200);
+        }, i * 45);
       }
     }
 
@@ -1283,10 +1389,12 @@
         });
 
         albumEl.querySelectorAll('[data-album-del]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-album-del');
+            const target = state.album.find(a => a.id === id);
             state.album = state.album.filter(a => a.id !== id);
-            saveState();
+            await saveState();
+            if (target && target.photoId) await deletePhotoAssetIfUnused(target.photoId);
             renderDdayTab();
             showToast('앨범 사진이 삭제되었어요.');
           });
@@ -1467,10 +1575,14 @@
       });
 
       container.querySelectorAll('[data-del-diary]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const id = btn.getAttribute('data-del-diary');
+          const target = state.diaries.find(d => d.id === id);
           state.diaries = state.diaries.filter(d => d.id !== id);
-          saveState();
+          await saveState();
+          if (target && target.photoIds) {
+            for (const pid of target.photoIds) await deletePhotoAssetIfUnused(pid);
+          }
           renderDiaryTab();
           renderDdayTab();
           showToast('다이어리 기록이 삭제되었어요.');
@@ -1838,9 +1950,14 @@
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      // Modal close buttons
+      // Modal close buttons + backdrop tap to close
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+      ['modalSettings', 'modalDiary', 'modalPlace', 'modalRenameLink', 'modalLightbox'].forEach(mid => {
+        document.getElementById(mid).addEventListener('click', (e) => {
+          if (e.target.id === mid) closeModal(mid);
+        });
       });
 
       // Auth Login Form
@@ -1855,7 +1972,8 @@
           await fbAuth.signInWithEmailAndPassword(email, pw);
           showToast('실시간 동기화 로그인 완료 💗');
         } catch (err) {
-          errEl.textContent = '이메일 또는 비밀번호를 다시 확인해 주세요.';
+          const code = err && err.code ? ` (${err.code})` : '';
+          errEl.textContent = `이메일 또는 비밀번호를 다시 확인해 주세요.${code}`;
           errEl.classList.remove('hidden');
         }
       });
@@ -1900,11 +2018,31 @@
         showToast('로컬 모드로 전환되었어요.');
       });
 
-      // Heart animation
-      document.getElementById('btnSendHeart').addEventListener('click', (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnHearts(rect.left + rect.width / 2, rect.top);
-        showToast(`${state.profile.partnerName}에게 하트 뿅! 💗`);
+      // Heart animation + Real-time partner broadcast + Rate limit
+      document.getElementById('btnSendHeart').addEventListener('click', async () => {
+        const check = checkHeartRateLimit();
+        if (!check.allowed) {
+          showToast(check.message);
+          return;
+        }
+        spawnBigHearts(false);
+        const pingId = `hp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        lastPlayedHeartId = pingId;
+        if (isCloudConnected && fbDb && fbUser) {
+          try {
+            await fbDb.collection('couple_app').doc('heart_ping').set({
+              id: pingId,
+              senderClientId: CLIENT_ID,
+              senderName: state.profile.meName || '상대방',
+              sentAt: Date.now()
+            });
+            showToast(`${state.profile.partnerName}에게 하트 뿅 전송! 💗 (1분 내 ${check.remaining}회 남음)`);
+          } catch (err) {
+            showToast(`${state.profile.partnerName}에게 하트 뿅! 💗`);
+          }
+        } else {
+          showToast(`${state.profile.partnerName}에게 하트 뿅! 💗 (1분 내 ${check.remaining}회 남음)`);
+        }
       });
 
       // Settings open/save
@@ -1925,30 +2063,39 @@
       // Photo uploads (separated photoId storage for Firestore 1MB safety)
       document.getElementById('inputHeroPhoto').addEventListener('change', async (e) => {
         const file = e.target.files[0];
+        e.target.value = '';
         if (!file) return;
+        const prevId = state.profile.heroPhotoId;
         const dataUrl = await compressImageFile(file, 800, 0.78);
         state.profile.heroPhotoId = await savePhotoAsset(dataUrl);
         await saveState();
+        if (prevId) await deletePhotoAssetIfUnused(prevId);
         renderDdayTab();
         showToast('메인 커플 사진이 변경되었어요 📸');
       });
 
       document.getElementById('inputMeAvatar').addEventListener('change', async (e) => {
         const file = e.target.files[0];
+        e.target.value = '';
         if (!file) return;
-        const dataUrl = await compressImageFile(file, 300, 0.8);
+        const prevId = state.profile.meAvatarId;
+        const dataUrl = await compressImageFile(file, 400, 0.82);
         state.profile.meAvatarId = await savePhotoAsset(dataUrl);
         await saveState();
+        if (prevId) await deletePhotoAssetIfUnused(prevId);
         renderDdayTab();
         showToast('내 프로필 사진이 변경되었어요!');
       });
 
       document.getElementById('inputPartnerAvatar').addEventListener('change', async (e) => {
         const file = e.target.files[0];
+        e.target.value = '';
         if (!file) return;
-        const dataUrl = await compressImageFile(file, 300, 0.8);
+        const prevId = state.profile.partnerAvatarId;
+        const dataUrl = await compressImageFile(file, 400, 0.82);
         state.profile.partnerAvatarId = await savePhotoAsset(dataUrl);
         await saveState();
+        if (prevId) await deletePhotoAssetIfUnused(prevId);
         renderDdayTab();
         showToast('여자친구 프로필 사진이 변경되었어요!');
       });
@@ -2015,7 +2162,16 @@
               return;
             }
             state = nextState;
-            if (parsed.photoMap) photoMap = { 'default-hero': DEFAULT_HERO, ...parsed.photoMap };
+            if (parsed.photoMap) {
+              photoMap = { 'default-hero': DEFAULT_HERO, ...parsed.photoMap };
+              if (isCloudConnected && fbDb && fbUser) {
+                for (const [pid, dataUrl] of Object.entries(parsed.photoMap)) {
+                  if (pid !== 'default-hero' && typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+                    await savePhotoAsset(dataUrl, pid);
+                  }
+                }
+              }
+            }
             await saveState();
             renderAll();
             closeModal('modalSettings');
@@ -2135,6 +2291,9 @@
       });
 
       // Rename Custom Link Modal
+      document.getElementById('renameLinkInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btnConfirmRenameLink').click(); }
+      });
       document.getElementById('btnConfirmRenameLink').addEventListener('click', () => {
         const next = document.getElementById('renameLinkInput').value.trim();
         if (!next) { showToast('링크 이름을 입력해 주세요!'); return; }
